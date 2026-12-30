@@ -1,0 +1,53 @@
+:root {
+  /* Typography — Max 2 font families */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Light & Surface Palette */
+  --bg-white: #FFFFFF;
+  --bg-canvas: #F8FBFD;
+  --bg-tint: #EAF4FB;
+  --bg-tint-alt: #EEF6FC;
+  --bg-card-soft: #F6FAFD;
+
+  /* Deep Navy Palette */
+  --bg-navy: #0A2540;
+  --bg-navy-mid: #0B3558;
+  --bg-navy-deep: #0D3D66;
+
+  /* Ink & Text Hierarchy */
+  --ink-navy: #0A2540;
+  --ink-body: #334E68;
+  --ink-muted: #4E677D;
+  --ink-on-dark: #F4F9FD;
+  --ink-on-dark-muted: #C2DCF0;
+
+  /* Clinical Blue Brand Accents */
+  --brand-primary: #0084C2;
+  --brand-primary-hover: #00689B;
+  --brand-primary-light: #149AD9;
+  --brand-heading: #005A8D;
+  --brand-sky: #8CD3F5;
+  --brand-sky-bright: #7FD3F7;
+
+  /* Hairlines & Dividers */
+  --border-hairline: #DAEAF5;
+  --border-soft: #C9DFEE;
+  --border-subtle: #E6F1F8;
+  --border-on-dark: rgba(140, 211, 245, 0.22);
+
+  /* Geometry — Sharp Editorial Frames + Pill Controls */
+  --radius-frame: 2px;
+  --radius-pill: 9999px;
+
+  /* Subtle Architectural Elevation */
+  --shadow-header: 0 1px 0 rgba(10, 37, 64, 0.08), 0 10px 26px -18px rgba(10, 37, 64, 0.16);
+  --shadow-card: 0 12px 30px -22px rgba(10, 37, 64, 0.18);
+  --shadow-dark-card: 0 18px 42px -24px rgba(4, 17, 30, 0.55);
+
+  /* Layout & Motion Tokens */
+  --container-max: 1240px;
+  --header-height: 72px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-pad-y: clamp(4rem, 7vw, 6rem);
+}
