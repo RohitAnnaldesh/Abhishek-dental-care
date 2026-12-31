@@ -1,15 +1,12 @@
-# Abhishek Dental Care
+# Abhishek Dental Care & Poly Clinic — Dr. Motika Abhishek (BDS., MPH.)
 
-Modern, mobile-first dental clinic website built with **Vite + React 19 + TypeScript + Vanilla CSS**.
+Full-stack **Next.js 15 (App Router)** website for **Dr. Motika Abhishek** and **Abhishek Dental Care & Poly Clinic** (Parsigutta X Roads, Musheerabad, Hyderabad) featuring clinical appointment booking, symptom-to-treatment guidance, humanitarian camp requests (**ADC Smiles** & **WCWO**), and verified patient stories.
 
-## Features
-- Responsive design tested across `360px`, `390px`, `430px`, `768px`, `1024px`, and `1440px`
-- Smart hide-on-scroll sticky header with accessible mobile hamburger drawer
-- Interactive 7-treatment services spotlight synced with the appointment enquiry form
-- Clinic story, deep-navy Why Choose Us band, doctor profile, and honest verified-reviews layout
-- Gallery with keyboard-accessible lightbox (`ArrowLeft` / `ArrowRight` / `Escape` + focus trap)
-- Validated appointment enquiry form with pre-filled WhatsApp handoff
-- 12 optimized responsive WebP images (`640w` + `1280w`) and lightweight CSS motion respecting `prefers-reduced-motion`
+## Stack
+- Next.js 15 (App Router) + React 19 + TypeScript (`strict`)
+- Tailwind CSS v4 + self-hosted variable `Plus Jakarta Sans` & `Inter`
+- Framer Motion + Lenis smooth scrolling + Lucide icons
+- Zod server-side validation, rate limiting, honeypot + optional Cloudflare Turnstile
 
 ## Local Development
 
@@ -18,20 +15,17 @@ npm install
 npm run dev
 ```
 
-## Production Build & Typecheck
+## Verification & Production Build
 
 ```bash
 npm run typecheck
+npm run lint
 npm run build
-npm run preview
+npm run seo:check
 ```
 
-## Before Publishing
-
-Update the placeholder clinic details in [`src/data/clinic.ts`](./src/data/clinic.ts) with your verified information:
-- Clinic phone number and WhatsApp number
-- Street address, Google Maps link, and embed URL
-- Opening hours
-- Doctor name, qualifications, registration number, experience, and photograph
-- Genuine patient reviews (`testimonials` array and/or `googleReviewsUrl`)
-- Social media links
+## Environment Variables (Vercel / Cloudflare)
+Copy `.env.example` and configure in your deployment dashboard:
+- `NEXT_PUBLIC_SITE_URL` — Live canonical URL (e.g. `https://abhishekdentalcare.com`)
+- `GOOGLE_SHEETS_WEBHOOK_URL` — Deployed Web App URL from [`docs/google-apps-script.gs`](./docs/google-apps-script.gs)
+- Optional: `GOOGLE_SHEETS_BOOKINGS_WEBHOOK_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, `TWILIO_WHATSAPP_TO`, `CLINIC_WHATSAPP_WEBHOOK_URL`

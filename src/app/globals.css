@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #00218F;
+  --color-navy-dark: #00186B;
+  --color-electric: #0171E3;
+  --color-electric-dark: #005BB8;
+  --color-surface: #FFFFFF;
+  --color-slate-surface: #F8FAFC;
+  --color-line: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #1E293B;
+  --color-ink-muted: #475569;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  section[id],
+  div[id="camp-form"],
+  div[id="book"] {
+    scroll-margin-top: 88px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #0171E3;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

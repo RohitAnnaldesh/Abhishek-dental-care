@@ -1,172 +1,164 @@
-import { CLINIC_INFO, CLINIC_SERVICES, NAV_LINKS, buildWhatsAppUrl } from '../data/clinic';
-import {
-  ClockIcon,
-  FacebookIcon,
-  InstagramIcon,
-  MapPinIcon,
-  PhoneIcon,
-  ToothEmblemIcon,
-  WhatsAppIcon,
-} from './Icons';
-import './Footer.css';
+import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { CLINIC, CORE_TREATMENTS } from "@/data/clinic-data";
+import { MEDIA } from "@/data/media-manifest";
+
+const EXPLORE_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Treatments", href: "/treatments" },
+  { label: "Free Camps (ADC Smiles & WCWO)", href: "/camps" },
+  { label: "Book Appointment", href: "/book" },
+] as const;
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const whatsappUrl = buildWhatsAppUrl(
-    `Hello ${CLINIC_INFO.name}, I have a question regarding dental care.`
-  );
 
   return (
-    <footer className="site-footer" role="contentinfo">
-      <div className="container">
-        <div className="footer-grid">
-          {/* Column 1 (4 cols): Brand Identity */}
-          <div className="footer-col footer-col--brand">
-            <a href="#home" className="footer-brand" aria-label={`${CLINIC_INFO.name} — Back to top`}>
-              <span className="footer-brand-mark" aria-hidden="true">
-                <ToothEmblemIcon size={22} />
-              </span>
-              <span className="footer-brand-text">
-                <span className="footer-brand-name">{CLINIC_INFO.name}</span>
-                <span className="footer-brand-tagline">{CLINIC_INFO.shortTagline}</span>
-              </span>
-            </a>
+    <footer className="bg-[#00218F] pb-28 pt-16 text-white md:pb-12 lg:pt-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand & Mission Summary */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Image
+                src={MEDIA.logoWhite.src}
+                alt={MEDIA.logoWhite.alt}
+                width={48}
+                height={48}
+                sizes="48px"
+                className="h-12 w-auto object-contain"
+              />
+              <div>
+                <span className="block font-display text-lg font-extrabold tracking-tight text-white">
+                  Abhishek Dental Care
+                </span>
+                <span className="block text-xs font-medium text-blue-200">
+                  {CLINIC.doctorName} · {CLINIC.credentials}
+                </span>
+              </div>
+            </Link>
 
-            <p className="footer-summary">
-              Thoughtful, gentle dental care focused on patient comfort, strict clinical
-              hygiene, and clear, unhurried guidance for lasting oral health.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-blue-100/90">
+              Trusted, pain-free clinical dentistry at Parsigutta X Roads,
+              Musheerabad since {CLINIC.practicingSince}—standing alongside{" "}
+              {CLINIC.foundationName} (ADC Smiles) and WCWO medical missions
+              with 2,000+ free community camps.
             </p>
 
-            {CLINIC_INFO.isPlaceholderContact && (
-              <p className="footer-placeholder-badge">
-                Demo contact &amp; profile placeholders active — update in{' '}
-                <code>src/data/clinic.ts</code> before publishing.
-              </p>
-            )}
+            <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-blue-100">
+              <span>{CLINIC.rating.toFixed(1)}★</span>
+              <span aria-hidden="true">·</span>
+              <span>{CLINIC.reviewCount}+ Patient Reviews (Google &amp; Justdial)</span>
+            </div>
           </div>
 
-          {/* Column 2 (2 cols): Explore */}
-          <nav className="footer-col footer-col--explore" aria-label="Footer navigation">
-            <h2 className="footer-heading">Explore</h2>
-            <ul className="footer-link-list">
-              {NAV_LINKS.map((item) => (
+          {/* Explore Links */}
+          <div className="lg:col-span-2">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
+              Explore
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="footer-link">
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[36px] items-center text-blue-100/90 transition-colors hover:text-white"
+                  >
                     {item.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#appointment" className="footer-link footer-link--accent">
-                  Book Appointment
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Column 3 (3 cols): Treatments */}
-          <div className="footer-col footer-col--treatments">
-            <h2 className="footer-heading">Treatments</h2>
-            <ul className="footer-link-list">
-              {CLINIC_SERVICES.map((service) => (
-                <li key={service.id}>
-                  <a href="#services" className="footer-link">
-                    {service.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4 (3 cols): Contact & Social */}
-          <div className="footer-col footer-col--contact">
-            <h2 className="footer-heading">Contact</h2>
+          {/* Core Treatments */}
+          <div className="lg:col-span-3">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
+              Core Treatments
+            </h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {CORE_TREATMENTS.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`/treatments#${item.id}`}
+                    className="inline-flex min-h-[32px] items-center text-blue-100/90 transition-colors hover:text-white"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <ul className="footer-contact-list">
-              <li>
-                <a href={CLINIC_INFO.phoneHref} className="footer-contact-item">
-                  <PhoneIcon size={16} className="footer-contact-icon" />
-                  <span>{CLINIC_INFO.phoneDisplay}</span>
+          {/* Clinic & Contact */}
+          <div className="lg:col-span-3">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
+              Clinic &amp; Contact
+            </h2>
+            <ul className="mt-4 space-y-3.5 text-sm text-blue-100/90">
+              <li className="flex items-start gap-2.5">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-300"
+                  aria-hidden="true"
+                />
+                <span className="leading-relaxed">{CLINIC.address}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone
+                  className="h-4 w-4 shrink-0 text-blue-300"
+                  aria-hidden="true"
+                />
+                <a
+                  href={CLINIC.phoneHref}
+                  className="font-semibold text-white hover:underline"
+                >
+                  {CLINIC.phoneDisplay}
                 </a>
               </li>
-              <li>
+              <li className="flex items-start gap-2.5">
+                <Clock
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-300"
+                  aria-hidden="true"
+                />
+                <span>Mon–Sat 9:00 AM – 9:30 PM · Sun Closed</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail
+                  className="h-4 w-4 shrink-0 text-blue-300"
+                  aria-hidden="true"
+                />
                 <a
-                  href={whatsappUrl}
+                  href={`mailto:${CLINIC.email}`}
+                  className="break-all hover:text-white hover:underline"
+                >
+                  {CLINIC.email}
+                </a>
+              </li>
+              <li className="pt-1">
+                <a
+                  href={CLINIC.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="footer-contact-item"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/25 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10"
                 >
-                  <WhatsAppIcon size={16} className="footer-contact-icon" />
-                  <span>WhatsApp Clinic</span>
+                  <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                  Google Maps Directions
                 </a>
               </li>
-              <li className="footer-contact-static">
-                <MapPinIcon size={16} className="footer-contact-icon" />
-                <span>{CLINIC_INFO.addressLines.join(', ')}</span>
-              </li>
-              <li className="footer-contact-static">
-                <ClockIcon size={16} className="footer-contact-icon" />
-                <span>
-                  {CLINIC_INFO.openingHours
-                    .map((entry) => `${entry.day}: ${entry.hours}`)
-                    .join(' · ')}
-                </span>
-              </li>
             </ul>
-
-            <div className="footer-social" aria-label="Clinic links and social profiles">
-              <a
-                href={CLINIC_INFO.socialLinks.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="WhatsApp"
-              >
-                <WhatsAppIcon size={18} />
-              </a>
-              <a
-                href={CLINIC_INFO.socialLinks.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="Instagram"
-              >
-                <InstagramIcon size={18} />
-              </a>
-              <a
-                href={CLINIC_INFO.socialLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="Facebook"
-              >
-                <FacebookIcon size={18} />
-              </a>
-              <a
-                href={CLINIC_INFO.socialLinks.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="Google Maps directions"
-              >
-                <MapPinIcon size={18} />
-              </a>
-            </div>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copyright">
-            © {currentYear} {CLINIC_INFO.name}. All rights reserved.
+        {/* Bottom Hairline Copyright Bar */}
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-xs text-blue-200/90 sm:flex-row sm:items-center">
+          <p>
+            © {currentYear} {CLINIC.name} · {CLINIC.doctorName} (
+            {CLINIC.credentials})
           </p>
-          <p className="footer-clinical-note">
-            Information provided on this website is for general patient guidance and does not
-            substitute an in-person dental examination.
-          </p>
+          <p>{CLINIC.foundationName} · Parsigutta, Musheerabad, Hyderabad</p>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;
